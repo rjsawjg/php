@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\MailNewArticle;
+use App\Events\NewArticleEvent;
 
 class ArticleController extends Controller
 {
@@ -44,7 +45,11 @@ class ArticleController extends Controller
         $article->text = $request->text;
         $article->date_public = $request->date;
         $article->user_id = 1;
-        if ($article->save()) Mail::to("rostislav.lipatov.01@mail.ru")->send(new MailNewArticle($article));
+        if ($article->save())
+        { 
+        Mail::to("rostislav.lipatov.01@mail.ru")->send(new MailNewArticle($article));
+        event(new NewArticleEvent($article));
+        }
         return redirect()->route('article.show', ['article'=>$article->id]);
     }
 
