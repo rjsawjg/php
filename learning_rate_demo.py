@@ -2,6 +2,8 @@ import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.widgets import Slider, Button
 
+#pip install numpy matplotlib
+
 X = np.array([[150,40],[140,35],[155,45],[185,95],[145,40],
               [195,100],[180,95],[170,80],[160,90]], dtype=float)
 lam = np.linalg.eigvalsh(X.T @ X / len(X))[-1]
